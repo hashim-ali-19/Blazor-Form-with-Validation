@@ -1,0 +1,61 @@
+﻿@page "/registration-form"
+@rendermode InteractiveServer
+
+@using System.ComponentModel.DataAnnotations
+
+<h3>Blazor Form Validation Example</h3>
+
+<EditForm Model="@student" OnValidSubmit="HandleValidSubmit" FormName="registrationForm">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+        <label>First Name:</label>
+        <InputText class="form-control" @bind-Value="student.FirstName" />
+        <ValidationMessage For="@(() => student.FirstName)" />
+    </div>
+
+    <div class="mb-3">
+        <label>Last Name:</label>
+        <InputText class="form-control" @bind-Value="student.LastName" />
+        <ValidationMessage For="@(() => student.LastName)" />
+    </div>
+
+    <div class="mb-3">
+        <label>Email:</label>
+        <InputText class="form-control" @bind-Value="student.Email" />
+        <ValidationMessage For="@(() => student.Email)" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+</EditForm>
+
+@if (isSubmitted)
+{
+    <div class="alert alert-success mt-3">
+        Form submitted successfully!
+    </div>
+}
+
+@code {
+    private StudentModel student = new StudentModel();
+
+    private bool isSubmitted = false;
+
+    private void HandleValidSubmit()
+    {
+        isSubmitted = true;
+    }
+
+    public class StudentModel
+    {
+        [Required(ErrorMessage = "First name is required.")]
+        public string FirstName { get; set; } = "";
+
+        [Required(ErrorMessage = "Last name is required.")]
+        public string LastName { get; set; } = "";
+
+        [Required(ErrorMessage = "Email is required.")]
+        [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
+        public string Email { get; set; } = "";
+    }
+}
